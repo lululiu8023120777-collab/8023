@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7fbff;
+  --foreground: #172033;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-panel {
+  border: 1px solid rgb(255 255 255 / 0.62);
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.3)),
+    linear-gradient(135deg, rgb(143 211 255 / 0.16), rgb(255 163 205 / 0.14));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.78),
+    0 18px 60px rgb(92 112 204 / 0.14);
+  backdrop-filter: blur(24px) saturate(145%);
+}
+
+.glass-pill {
+  min-height: 2.5rem;
+  border: 1px solid rgb(255 255 255 / 0.64);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.48);
+  padding: 0.625rem 1rem;
+  color: #536179;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 14px 44px rgb(94 122 206 / 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.glass-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.48);
+  color: #31405d;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: 0 14px 44px rgb(94 122 206 / 0.14);
+  backdrop-filter: blur(18px) saturate(140%);
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.glass-button:hover {
+  transform: translateY(-1px);
+  background: rgb(255 255 255 / 0.64);
+  box-shadow: 0 18px 52px rgb(94 122 206 / 0.18);
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.875rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #5aa7f3, #9f7df4 48%, #f47db1);
+  color: white;
+  box-shadow: 0 18px 48px rgb(117 124 226 / 0.34);
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  border: 1px solid rgb(255 255 255 / 0.72);
+  background: rgb(255 255 255 / 0.46);
+  color: #526178;
+  box-shadow: 0 14px 44px rgb(94 122 206 / 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.liquid-orbit {
+  animation: liquid-float 9s ease-in-out infinite alternate;
+}
+
+@keyframes liquid-float {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(1.5rem, -1rem, 0) scale(1.06);
+  }
+}
+
+@media (max-width: 420px) {
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+}
